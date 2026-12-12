@@ -19,6 +19,13 @@ backgrounds has none of that: no daemon, no job spool, no second async layer.
 targets share one sandbox vocabulary with OS-enforced fences, a thread is the
 one name a consult carries, and one symmetric skill teaches all of it.
 
+The skill carries one hard rule (a9, 2026-12-12): an agent never consults what
+its own harness can spawn as a subagent, so Claude Code never runs
+`gaslamp claude` for work its Agent tool could do. Consults bill from a
+separate pool than the session's own usage and often cost much more. The live
+round trip under "Working on it" doesn't break the rule: it tests the wrapper
+itself rather than delegating work.
+
 ## Architecture
 
 One binary, four targets. The agent shells out; gaslamp spawns, blocks,
