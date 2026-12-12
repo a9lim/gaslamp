@@ -1,6 +1,6 @@
 ---
 name: gaslamp
-description: Consult another coding agent (Claude, Codex, Gemini or Grok) from the shell for a second read or a handoff, such as a review, a check, a search or a piece of work. Use it when another agent's view would help, or when asked to consult Claude / Codex / Gemini / Grok.
+description: Consult another coding agent (Claude, Codex, Gemini or Grok) from the shell for a second read or a handoff, such as a review, a check, a search or a piece of work. Use it when another agent's view would help, or when asked to consult Claude / Codex / Gemini / Grok, but never for an agent your own harness can spawn as a subagent: consults bill from a separate, costlier pool.
 ---
 
 # gaslamp
@@ -10,6 +10,10 @@ description: Consult another coding agent (Claude, Codex, Gemini or Grok) from t
     gaslamp claude - < notes.md               # the whole prompt from a file
 
 A consult blocks until the reply arrives, so run it in the background and keep working. Several can run at once. You get the consultee's final message, then a `[gaslamp]` line with the job id and the command that continues the conversation. The consultee can't consult back.
+
+## Subagents first
+
+The one hard rule: if your harness can spawn the agent you want as a subagent, spawn it, and don't consult it through gaslamp. Consults bill from a separate pool than your own usage, and often cost much more. In Claude Code a Claude read is the Agent tool, which takes a model and an effort; in Codex a Codex read is its own subagents. gaslamp is for reaching an agent your harness can't spawn.
 
 ## Models
 

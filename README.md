@@ -30,6 +30,13 @@ when it lands, so several consults run at once. No MCP servers, no daemon:
 asynchrony is the harness's job, and gaslamp stays a thin wrapper around each
 agent's headless mode.
 
+A consult runs the target's headless mode, which is often billed from a
+separate and costlier pool than the calling agent's own usage. So the skill
+gives agents one hard rule: never consult an agent your own harness can spawn
+as a subagent. Claude Code reaches Claude through its Agent tool, and Codex
+reaches Codex through its own subagents; gaslamp is for crossing between
+harnesses.
+
 ## Requirements
 
 Node ≥ 18, and whichever agents you want to reach, installed and signed in:
