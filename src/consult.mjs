@@ -329,11 +329,13 @@ function acquireLock(backend, key, jobId) {
 
 // ---- model tiers --------------------------------------------------------------
 // --model takes a tier word as well as an exact id. claude's CLI resolves its
-// own aliases (fable, opus, sonnet, haiku); codex and agy only take versioned
-// ids, so a bare tier is resolved here against the harness's OWN live catalog
+// own aliases (fable, opus, sonnet, haiku); codex and agy only take full ids,
+// so a bare tier is resolved here against the harness's OWN live catalog
 // — the newest listed gpt-<version>-<tier> or gemini-<version>-<tier> — and a
-// new generation is picked up without a gaslamp release. A word the catalog
-// does not know passes through untouched, and the harness reports it.
+// new generation is picked up without a gaslamp release. The version may be
+// missing (agy listed helium as gemini-helium-high); an unversioned slug ranks
+// below any versioned one of its tier. A word the catalog does not know passes
+// through untouched, and the harness reports it.
 const versionKey = (v) => v.split(".").map(Number);
 const compareVersions = (a, b) => {
   for (let i = 0; i < Math.max(a.length, b.length); i++) {
@@ -343,12 +345,12 @@ const compareVersions = (a, b) => {
   return 0;
 };
 export function newestOfTier(slugs, family, tier) {
-  const re = new RegExp(`^${family}-(\\d+(?:\\.\\d+)*)-${tier}$`);
+  const re = new RegExp(`^${family}-(?:(\\d+(?:\\.\\d+)*)-)?${tier}$`);
   let best = null, bestV = null;
   for (const slug of slugs) {
     const m = re.exec(slug);
     if (!m) continue;
-    const v = versionKey(m[1]);
+    const v = m[1] ? versionKey(m[1]) : [];
     if (!bestV || compareVersions(v, bestV) > 0) { best = slug; bestV = v; }
   }
   return best;

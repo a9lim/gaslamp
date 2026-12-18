@@ -17,13 +17,13 @@ The one hard rule: if your harness can spawn the agent you want as a subagent, s
 
 ## Models
 
-`--model` takes a tier word, which resolves to its family's newest version, or an exact id. Strength as of November 2026, band 1 strongest:
+`--model` takes a tier word, which resolves to its family's newest version, or an exact id. Strength as of December 2026, band 1 strongest:
 
 | band | claude | codex | gemini | grok |
 |------|--------|-------|--------|------|
 | 1 | fable | astra | neon | |
-| 2 | opus | sol | | |
-| 3 | sonnet | terra | hydrogen | |
+| 2 | opus | sol | helium | |
+| 3 | sonnet | terra | | |
 | 4 | haiku | luna | | grok |
 
 Without `--model`, gemini runs neon and the others run their harness's default. Grok takes an id from `grok models`.

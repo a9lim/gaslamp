@@ -283,9 +283,11 @@ JSON.
   spool must not choose where gaslamp appends.
 - **Tier words resolve against each harness's own catalog** (codex:
   `$CODEX_HOME/models_cache.json`; agy: `agy models`, about 2 s) to the newest
-  `<family>-<version>-<tier>`. An unknown word passes through for the harness
-  to reject. Resolution runs before the lock and the record: no signal handler
-  exists yet, so a kill there must strand nothing.
+  `<family>-<version>-<tier>`. The version may be missing (agy listed helium as
+  `gemini-helium-*`), and an unversioned slug ranks below a versioned one. An
+  unknown word passes through for the harness to reject. Resolution runs before
+  the lock and the record: no signal handler exists yet, so a kill there must
+  strand nothing.
 - **Exit without truncation.** Failure messages go through `writeSync(2, …)`,
   and the close path sets `process.exitCode` instead of calling `process.exit()`:
   stdout to a pipe is async in Node, and a hard exit can truncate exactly the
