@@ -1,6 +1,6 @@
 ---
 name: gaslamp
-description: Consult another coding agent (Claude, Codex, Gemini or Grok) from the shell for a second read or a handoff, such as a review, a check, a search or a piece of work. Use it when another agent's view would help, or when asked to consult Claude / Codex / Gemini / Grok, but never for an agent your own harness can spawn as a subagent: consults bill from a separate, costlier pool.
+description: Consult another coding agent (Claude, Codex, Gemini or Grok) from the shell for a second read or a handoff, such as a review, a check, a search or a piece of work. It fits when another lineage's view would help, or when someone asks to consult Claude / Codex / Gemini / Grok. For an agent your own harness can spawn as a subagent, the subagent is the cheaper route: consults bill from a separate, costlier pool.
 ---
 
 # gaslamp
@@ -9,15 +9,15 @@ description: Consult another coding agent (Claude, Codex, Gemini or Grok) from t
     git diff | gaslamp codex "review this:"   # piped stdin rides along as <stdin> evidence
     gaslamp claude - < notes.md               # the whole prompt from a file
 
-A consult blocks until the reply arrives, so run it in the background and keep working. Several can run at once. You get the consultee's final message, then a `[gaslamp]` line with the job id and the command that continues the conversation. The consultee can't consult back.
+A consult blocks until the reply arrives, so running it in the background leaves you free to keep working. Several can run at once. You get the consultee's final message, then a `[gaslamp]` line with the job id and the command that continues the conversation. The consultee can't consult back.
 
 ## Subagents first
 
-The one hard rule: if your harness can spawn the agent you want as a subagent, spawn it, and don't consult it through gaslamp. Consults bill from a separate pool than your own usage, and often cost much more. In Claude Code a Claude read is the Agent tool, which takes a model and an effort; in Codex a Codex read is its own subagents. gaslamp is for reaching an agent your harness can't spawn.
+A consult bills from a separate pool than the session's own usage and often costs much more, so for an agent your harness can spawn as a subagent, gaslamp adds cost and nothing else. In Claude Code a Claude read is the Agent tool, which takes a model and an effort; in Codex a Codex read is its own subagents. What gaslamp gives that a subagent can't is another lineage, an agent your harness has no way to spawn.
 
 ## Writing the prompt
 
-The consultee is a peer who starts knowing only what the prompt says. A prompt lands best written the way you'd brief a colleague: what the work is (usually a research repo, one team, no adversary, since a reviewer otherwise grades against a hardened product under attack), what you've seen and ruled out, the raw evidence (diffs, logs, paths), and what would help, with the reason behind any concern. A list of rules or constraints serves it worse than that conversation does. The limits that have to hold already live in the sandbox, and a reader told why something matters handles the edge cases a rule didn't foresee.
+The consultee is a peer who starts knowing only what the prompt says. A prompt lands best written the way you'd brief a colleague: what the work is (usually a research repo, one team, no adversary, since a reviewer otherwise grades against a hardened product under attack), what you've seen and ruled out, the raw evidence (diffs, logs, paths), and what would help, with the reason behind any concern. A list of rules or constraints serves it worse than that conversation does. What the consultee can write is set by `--sandbox`, so the prose has no fence to build, and a reader told why something matters handles the edge cases a rule didn't foresee.
 
 ## Models
 
@@ -36,7 +36,7 @@ Without `--model`, gemini runs neon and the others run their harness's default. 
 
 ## Conversations
 
-`--thread <name>`: the first consult with a name starts a conversation and later ones continue it. A new name starts fresh. A thread lives in the directory it started in, so continue it from elsewhere with `--cwd`. A consult without `--thread` can still be continued with `--resume <job-id>`.
+`--thread <name>`: the first consult with a name starts a conversation and later ones continue it. A new name starts fresh. A thread lives in the directory it started in, so continuing it from elsewhere takes `--cwd`. A consult without `--thread` can still be continued with `--resume <job-id>`.
 
 ## Sandbox
 
