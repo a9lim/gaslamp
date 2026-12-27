@@ -15,6 +15,10 @@ A consult blocks until the reply arrives, so run it in the background and keep w
 
 The one hard rule: if your harness can spawn the agent you want as a subagent, spawn it, and don't consult it through gaslamp. Consults bill from a separate pool than your own usage, and often cost much more. In Claude Code a Claude read is the Agent tool, which takes a model and an effort; in Codex a Codex read is its own subagents. gaslamp is for reaching an agent your harness can't spawn.
 
+## Writing the prompt
+
+The consultee is a peer who starts knowing only what the prompt says. A prompt lands best written the way you'd brief a colleague: what the work is (usually a research repo, one team, no adversary, since a reviewer otherwise grades against a hardened product under attack), what you've seen and ruled out, the raw evidence (diffs, logs, paths), and what would help, with the reason behind any concern. A list of rules or constraints serves it worse than that conversation does. The limits that have to hold already live in the sandbox, and a reader told why something matters handles the edge cases a rule didn't foresee.
+
 ## Models
 
 `--model` takes a tier word, which resolves to its family's newest version, or an exact id. Strength as of December 2026, band 1 strongest:
