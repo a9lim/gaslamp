@@ -157,7 +157,8 @@ writes outside the harness's own state and temp dirs, not no network.
   - sandbox-exec execs in place, so pid, group and process name are agy's.
     Seatbelt doesn't exist on Linux and doesn't nest inside Codex's sandbox
     (`CODEX_SANDBOX` set), so there a fenced gemini consult is refused before
-    agy runs. Never fall back to running it unfenced.
+    agy runs. A fallback to running it unfenced would break the fail-closed
+    promise every fenced mode makes.
 - **grok**'s `--sandbox` is kernel-enforced (Seatbelt / Landlock) and also
   wraps the MCP servers grok spawns. Its permission layer is skipped
   (`--always-approve`), as agy's is, because it is no guarantee either way:
@@ -220,9 +221,9 @@ JSON.
   as, symlinks unresolved.** The standalone install's `~/.local/bin/codex` is
   a bare symlink, so a codex spawned through it can neither read nor write
   ("failed to spawn code-mode host"). `resolveBin` realpaths codex.
-- **Never realpath grok.** `~/.local/bin/grok` links to a versioned download,
-  and the end-conversation server finds its harness by process name, which
-  would become `grok-macos-aarch64`.
+- **grok runs through its symlink, unresolved.** `~/.local/bin/grok` links to
+  a versioned download, and the end-conversation server finds its harness by
+  process name, which would become `grok-macos-aarch64`.
 - **Session id channels differ per backend, and codex's reply comes from
   `-o`** (authoritative, schema-stable), with a tolerant `agent_message`
   fallback. claude and grok carry the reply in the `result` event, agy in
