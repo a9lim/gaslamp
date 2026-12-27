@@ -19,12 +19,13 @@ backgrounds has none of that: no daemon, no job spool, no second async layer.
 targets share one sandbox vocabulary with OS-enforced fences, a thread is the
 one name a consult carries, and one symmetric skill teaches all of it.
 
-The skill carries one hard rule (a9, 2026-12-12): an agent never consults what
-its own harness can spawn as a subagent, so Claude Code never runs
-`gaslamp claude` for work its Agent tool could do. Consults bill from a
-separate pool than the session's own usage and often cost much more. The live
-round trip under "Working on it" doesn't break the rule: it tests the wrapper
-itself rather than delegating work.
+The skill's one firm line is about cost (a9, 2026-12-12): consults bill from a
+separate pool than the session's own usage and often cost much more, so for
+anything the caller's harness can spawn as a subagent, gaslamp adds only cost,
+and Claude reads from Claude Code go through its Agent tool. On 2026-12-27 the
+skill was reworded to state that as a fact rather than an order, since a9 wants
+agent-facing text to inform. The live round trip under "Working on it" is a
+different case: it tests the wrapper itself rather than delegating work.
 
 ## Architecture
 
